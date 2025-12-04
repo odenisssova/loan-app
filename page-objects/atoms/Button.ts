@@ -6,7 +6,7 @@ export default class Button extends BaseAtom {
         super(page, container);
     }
 
-    async click(): Promise<void> {
-        await this._container.click();
+    async click(force = false): Promise<void> {
+        await this._container.click({force});
     }
 }

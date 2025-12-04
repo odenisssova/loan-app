@@ -17,7 +17,19 @@ export default class BaseAtom {
         await expect(this._container).toBeEnabled({enabled});
     }
 
-    async click(): Promise<void> {
-        await this._container.click();
+    async click(force = false): Promise<void> {
+        await this._container.click({force});
+    }
+
+    async checkInViewport(inViewport = true): Promise<void> {
+        if (inViewport) {
+            await expect(this._container).toBeInViewport();
+        } else {
+            await expect(this._container).not.toBeInViewport();
+        }
+    }
+
+    async scrollTo(): Promise<void> {
+        await this._container.scrollIntoViewIfNeeded()
     }
 }

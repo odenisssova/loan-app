@@ -26,10 +26,21 @@ test.describe("Loan APP tests", async () => {
         await home.passwordField.fill("pass");
         await home.continueButton.click();
 
-        await page.pause() //
         await loanDecision.checkFinalAmount(td.amountToSet);
         await loanDecision.languageSelect.chooseOption("Estonian");
         await loanDecision.continueButton.click();
         await loanDecision.popupOkButton.checkVisible();
+    });
+
+    test('TL-20-2 Check scroll and press button', async ({ page }) => {
+        const home = new Home(page);
+
+        await home.goto();
+        await home.amountInput.checkInViewport(true);
+        await home.applyForLoanButton.scrollTo()
+        await home.amountInput.checkInViewport(false);
+        await home.applyForLoanButton.checkInViewport(true)
+        await home.applyForLoanButton.click(true)
+        await home.amountInput.checkInViewport(true)
     });
 })
