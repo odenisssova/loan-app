@@ -14,6 +14,7 @@ export default class Home extends BasePage {
     readonly usernameField: Input;
     readonly passwordField: Input;
     readonly continueButton: Button;
+    readonly applyForLoanButton: Button;
 
     constructor(page: Page) {
         super(page, "/");
@@ -26,5 +27,6 @@ export default class Home extends BasePage {
         this.usernameField = new Input(page, this.popup.getByTestId("login-popup-username-input"));
         this.passwordField = new Input(page, this.popup.getByTestId("login-popup-password-input"));
         this.continueButton = new Button(page, this.popup.getByTestId("login-popup-continue-button"));
+        this.applyForLoanButton = new Button(page, page.getByTestId("id-image-element-button-image-2"));
     }
 }
